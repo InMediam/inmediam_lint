@@ -329,9 +329,8 @@ Veja o guia passo a passo em
 
 O versionamento e a publicação no npm são automatizados com
 [Changesets](https://github.com/changesets/changesets) e GitHub Actions: todo
-PR que altera o pacote inclui um changeset. O merge na `main` abre o PR
-`chore: version packages`, e o merge dele publica a nova versão (via Trusted
-Publishing / OIDC, sem token). Para testar antes, o label `preview` no PR publica
+PR que altera o pacote inclui um changeset, e o merge na `main` publica a nova
+versão (via Trusted Publishing / OIDC, sem token). Para testar antes, o label `preview` no PR publica
 uma versão de teste.
 
 Em resumo, no seu PR:
