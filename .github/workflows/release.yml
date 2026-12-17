@@ -33,8 +33,13 @@ jobs:
 
       - name: Publish to NPM
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          publish: npm run release
+          # Com changesets pendentes, abre ou atualiza o PR "chore: version packages".
+          # O merge desse PR (sem changesets pendentes) publica na latest.
+          version-script: npm run version-packages
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+          publish-script: npm run release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
